@@ -6,9 +6,9 @@
   --txt: #e8e8ee;
 }
 
-
 * { box-sizing: border-box; }
 
+img { max-width: 100%; }
 
 body {
   background: var(--bg);
@@ -19,16 +19,13 @@ body {
   padding: 30px 40px;
 }
 
-
 .ficha {
   width: 100%;
   max-width: 1500px;
   margin: auto;
 }
 
-
 h1 { text-align: center; letter-spacing: 2px; color: var(--red); }
-
 
 section {
   background: var(--card);
@@ -38,7 +35,6 @@ section {
   margin-bottom: 20px;
 }
 
-
 h2 {
   margin: 0 0 16px;
   font-size: 1.1rem;
@@ -46,18 +42,15 @@ h2 {
   color: var(--red);
 }
 
-
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
   gap: 16px;
 }
 
-
 label { display: flex; flex-direction: column; font-size: .9rem; gap: 6px; }
 
-
-input, select {
+input, select, textarea {
   background: #0d0d12;
   color: var(--txt);
   border: 1px solid var(--line);
@@ -67,7 +60,12 @@ input, select {
   font-family: inherit;
 }
 
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--red);
+}
 
+/* ---------- Corpo: atributos e perícias ---------- */
 .corpo {
   display: grid;
   grid-template-columns: 320px 1fr;
@@ -77,9 +75,7 @@ input, select {
 }
 .corpo section { margin-bottom: 0; }
 
-
 .attrs { display: flex; flex-direction: column; gap: 14px; }
-
 
 .attr {
   display: grid;
@@ -104,7 +100,6 @@ input, select {
 }
 .attr button:disabled { opacity: .3; cursor: not-allowed; }
 
-
 .pericia {
   display: grid;
   grid-template-columns: 1fr 150px 90px 110px;
@@ -119,143 +114,19 @@ input, select {
 .pericia select, .pericia input { padding: 6px; font-size: .95rem; width: 100%; }
 .pericia .teste { color: var(--red); font-weight: 600; text-align: right; }
 
-
 .pontos { text-align: center; margin-top: 14px; }
 
-
+/* ---------- Status ---------- */
 .status {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: 16px;
+  align-items: flex-start;
   text-align: center;
 }
-
 
 .stat { border: 1px solid var(--line); border-radius: 8px; padding: 18px; }
 .stat span { display: block; font-size: 2.2rem; color: var(--red); }
-
-.abas {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 16px;
-}
-
-.aba {
-  flex: 1;
-  height: 52px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  line-height: 1.2;
-  background: var(--card);
-  color: var(--txt);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 0 12px;
-  font-family: inherit;
-  font-size: 1rem;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: background .2s, border-color .2s, height .2s, box-shadow .2s;
-}
-
-.aba:hover { border-color: var(--red); }
-
-.aba.ativa {
-  background: var(--red);
-  border-color: var(--red);
-  color: #fff;
-  font-weight: 700;
-  height: 62px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, .5);
-}
-
-.seta {
-  background: var(--card);
-  color: var(--red);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  width: 44px;
-  height: 44px;
-  font-size: 1.6rem;
-  cursor: pointer;
-}
-.seta:hover { border-color: var(--red); }
-
-.carrossel {
-  overflow: hidden;
-  transition: height .35s ease;
-}
-
-.slides {
-  display: flex;
-  align-items: flex-start;
-  transition: transform .35s ease;
-}
-
-.slide {
-  min-width: 100%;
-  flex-shrink: 0;
-}
-
-.vazio { opacity: .6; }
-
-.campo-nex { display: flex; flex-direction: column; font-size: .9rem; gap: 6px; }
-
-.nex-ctrl { display: flex; gap: 6px; }
-
-.nex-ctrl input { flex: 1; min-width: 0; text-align: center; }
-
-.nex-ctrl button {
-  background: var(--red);
-  color: #fff;
-  border: 0;
-  border-radius: 6px;
-  width: 44px;
-  cursor: pointer;
-  font-size: 1.2rem;
-}
-
-.nex-ctrl button:disabled { opacity: .3; cursor: not-allowed; }
-
-.tema .cor img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.tema {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin-bottom: 20px;
-  font-size: .9rem;
-}
-
-.tema .cor {
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: none;
-  border-radius: 0;
-  background: transparent;
-  overflow: visible;
-  cursor: pointer;
-  transition: transform .15s, filter .15s;
-}
-
-.tema .cor:hover { transform: scale(1.75); }
-
-.tema .cor.ativa {
-  transform: scale(1.15);
-  filter: drop-shadow(0 0 6px var(--red));
-}
-
-.status { align-items: flex-start; }
 
 .barra {
   display: flex;
@@ -264,6 +135,10 @@ input, select {
   gap: 8px;
   min-width: 120px;
 }
+
+.barra[data-id="pv"]  { --cor: #d93a3a; }
+.barra[data-id="pe"]  { --cor: #e0b12b; }
+.barra[data-id="san"] { --cor: #3a7bd9; }
 
 .barra-nome {
   text-transform: uppercase;
@@ -307,9 +182,11 @@ input, select {
 
 .barra-valor input {
   width: 46px;
+  padding: 0;
   background: transparent;
   border: none;
   border-bottom: 1px dashed rgba(255, 255, 255, .4);
+  border-radius: 0;
   color: #fff;
   font-family: inherit;
   font-size: inherit;
@@ -338,9 +215,198 @@ input, select {
   font-size: 1.2rem;
   cursor: pointer;
 }
-
 .barra-botoes button:hover { border-color: var(--red); }
 
+/* ---------- Abas e carrossel ---------- */
+.abas {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.aba {
+  flex: 1;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.2;
+  background: var(--card);
+  color: var(--txt);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 12px;
+  font-family: inherit;
+  font-size: 1rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .2s, border-color .2s, height .2s, box-shadow .2s;
+}
+.aba:hover { border-color: var(--red); }
+
+.aba.ativa {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+  font-weight: 700;
+  height: 62px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .5);
+}
+
+.seta {
+  background: var(--card);
+  color: var(--red);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  width: 44px;
+  height: 44px;
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+.seta:hover { border-color: var(--red); }
+
+.carrossel {
+  overflow: hidden;
+  transition: height .35s ease;
+}
+
+.slides {
+  display: flex;
+  align-items: flex-start;
+  transition: transform .35s ease;
+}
+
+.slide {
+  min-width: 100%;
+  flex-shrink: 0;
+}
+
+.vazio { opacity: .6; }
+
+/* ---------- Listas (Habilidades, Rituais, Inventário) ---------- */
+.slide > section { margin-bottom: 0; }
+
+.itens {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.item {
+  background: #0d0d12;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--red);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.item-topo {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.item-nome {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+}
+
+.item-desc {
+  width: 100%;
+  resize: vertical;
+  min-height: 60px;
+}
+
+.item-del {
+  width: 40px;
+  background: transparent;
+  color: var(--txt);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+  opacity: .7;
+  transition: background .2s, border-color .2s, opacity .2s;
+}
+.item-del:hover {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+  opacity: 1;
+}
+
+.btn-add {
+  width: 100%;
+  padding: 14px;
+  background: var(--red);
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: filter .2s;
+}
+.btn-add:hover { filter: brightness(1.15); }
+
+/* ---------- NEX ---------- */
+.campo-nex { display: flex; flex-direction: column; font-size: .9rem; gap: 6px; }
+.nex-ctrl { display: flex; gap: 6px; }
+.nex-ctrl input { flex: 1; min-width: 0; text-align: center; }
+
+.nex-ctrl button {
+  background: var(--red);
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  width: 44px;
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+.nex-ctrl button:disabled { opacity: .3; cursor: not-allowed; }
+
+/* ---------- Tema ---------- */
+.tema {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  font-size: .9rem;
+}
+
+.tema .cor {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+  cursor: pointer;
+  transition: transform .15s, filter .15s;
+}
+.tema .cor:hover { transform: scale(1.15); }
+
+.tema .cor.ativa {
+  transform: scale(1.15);
+  filter: drop-shadow(0 0 6px var(--red));
+}
+
+.tema .cor img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* ---------- Defesa (reservado para a aba de Combate) ---------- */
 .defesa-box { min-width: 190px; gap: 6px; }
 
 .defesa-titulo {
@@ -357,7 +423,6 @@ input, select {
   width: 100%;
   font-size: .85rem;
 }
-
 .defesa-linha strong { font-size: 1.2rem; color: var(--red); }
 
 .defesa-linha input {
@@ -371,16 +436,27 @@ input, select {
   text-align: center;
 }
 
-.barra[data-id="pv"]  { --cor: #d93a3a; }
-.barra[data-id="pe"]  { --cor: #e0b12b; }
-.barra[data-id="san"] { --cor: #3a7bd9; }
+/* ---------- Perícias em duas colunas (telas largas) ---------- */
+@media (min-width: 1200px) {
+  .lista-pericias,
+  #lista-pericias {
+    column-count: 2;
+    column-gap: 32px;
+    column-rule: 1px solid var(--line);
+  }
 
-.grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  .lista-pericias .pericia,
+  #lista-pericias .pericia {
+    break-inside: avoid;
+    grid-template-columns: 1fr 110px 60px 70px;
+    gap: 8px;
+  }
+
+  .lista-pericias .pericia.cabecalho,
+  #lista-pericias .pericia.cabecalho { display: none; }
 }
 
-img { max-width: 100%; }
-
+/* ---------- Tablet ---------- */
 @media (max-width: 900px) {
   body { padding: 16px; }
   .corpo { grid-template-columns: 1fr; }
@@ -389,14 +465,15 @@ img { max-width: 100%; }
   .aba { flex: 1 1 45%; font-size: .85rem; }
 }
 
+/* ---------- Celular ---------- */
 @media (max-width: 600px) {
   body { padding: 10px; font-size: 1rem; }
   section { padding: 14px; }
   h1 { font-size: 1.3rem; }
 
-  input, select { font-size: 16px; }
+  input, select, textarea { font-size: 16px; }
 
-  .aba { flex: 1 1 100%; height: 46px; }
+  .aba { height: 46px; font-size: .8rem; }
   .aba.ativa { height: 52px; }
 
   .pericia.cabecalho { display: none; }
@@ -427,3 +504,42 @@ img { max-width: 100%; }
   .tema { flex-wrap: wrap; gap: 10px; }
   .tema .cor { width: 40px; height: 40px; }
 }
+
+.catalogo {
+  background: #0d0d12;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 12px;
+}
+.catalogo[hidden] { display: none; }
+
+.cat-busca { width: 100%; margin-bottom: 8px; }
+
+.cat-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.cat-op {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+  background: var(--card);
+  color: var(--txt);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: border-color .2s;
+}
+.cat-op:hover { border-color: var(--red); }
+.cat-op small { opacity: .65; font-size: .8rem; }
+.cat-branco b { color: var(--red); }
+

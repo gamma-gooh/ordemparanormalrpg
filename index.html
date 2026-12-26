@@ -42,6 +42,28 @@
     </section>
 
     <section>
+        <h2>Classe e NEX</h2>
+            <div class="grid">
+                <label>Classe
+                <select id="classe">
+                    <option value="combatente">Combatente</option>
+                    <option value="especialista">Especialista</option>
+                    <option value="ocultista">Ocultista</option>
+                </select>
+                </label>
+
+                <div class="campo-nex">
+                <span>NEX (%)</span>
+                <div class="nex-ctrl">
+                    <button id="nex-menos" type="button">−</button>
+                    <input id="nex" value="5" readonly>
+                    <button id="nex-mais" type="button">+</button>
+                </div>
+                </div>
+            </div>
+    </section>
+
+    <section>
   <h2>Status</h2>
   <div class="status">
     <div class="barra" data-id="pv" data-cor="#d93a3a">
@@ -93,28 +115,6 @@
     </div>
 </section>
 
-    <section>
-        <h2>Classe e NEX</h2>
-            <div class="grid">
-                <label>Classe
-                <select id="classe">
-                    <option value="combatente">Combatente</option>
-                    <option value="especialista">Especialista</option>
-                    <option value="ocultista">Ocultista</option>
-                </select>
-                </label>
-
-                <div class="campo-nex">
-                <span>NEX (%)</span>
-                <div class="nex-ctrl">
-                    <button id="nex-menos" type="button">−</button>
-                    <input id="nex" value="5" readonly>
-                    <button id="nex-mais" type="button">+</button>
-                </div>
-                </div>
-            </div>
-    </section>
-
     <nav class="abas" id="abas">
   <button class="seta" id="prev" aria-label="Anterior">‹</button>
   <button class="aba ativa" data-i="0">Atributos e Perícias</button>
@@ -146,29 +146,32 @@
     </div>
 
     <div class="slide">
-      <section>
-        <h2>Habilidades</h2>
-        <p class="vazio">Em breve.</p>
-      </section>
-    </div>
+  <section class="lista" data-id="habilidades">
+    <h2>Habilidades</h2>
+    <div class="itens"></div>
+    <button class="btn-add" type="button">+ Adicionar</button>
+  </section>
+</div>
 
-    <div class="slide">
-      <section>
-        <h2>Rituais</h2>
-        <p class="vazio">Em breve.</p>
-      </section>
-    </div>
+<div class="slide">
+  <section class="lista" data-id="rituais">
+    <h2>Rituais</h2>
+    <div class="itens"></div>
+    <button class="btn-add" type="button">+ Adicionar</button>
+  </section>
+</div>
 
-    <div class="slide">
-      <section>
-        <h2>Inventário</h2>
-        <p class="vazio">Em breve.</p>
-      </section>
-    </div>
-
+<div class="slide">
+  <section class="lista" data-id="inventario">
+    <h2>Inventário</h2>
+    <div class="itens"></div>
+    <button class="btn-add" type="button">+ Adicionar</button>
+  </section>
+</div>
   </div>
 </div>
 
-  <script src="script.js"></script>
+  <script src="js/catalogo.js"></script>
+  <script src="js/script.js"></script>
 </body>
 </html>
