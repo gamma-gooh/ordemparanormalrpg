@@ -134,12 +134,6 @@ input, select {
 .stat { border: 1px solid var(--line); border-radius: 8px; padding: 18px; }
 .stat span { display: block; font-size: 2.2rem; color: var(--red); }
 
-
-@media (max-width: 900px) {
-  .corpo { grid-template-columns: 1fr; }
-  body { padding: 16px; }
-}
-
 .abas {
   display: flex;
   align-items: center;
@@ -207,12 +201,6 @@ input, select {
 }
 
 .vazio { opacity: .6; }
-
-@media (max-width: 900px) {
-  .abas { flex-wrap: wrap; }
-  .aba { flex: 1 1 45%; font-size: .85rem; }
-  .seta { display: none; }
-}
 
 .campo-nex { display: flex; flex-direction: column; font-size: .9rem; gap: 6px; }
 
@@ -386,3 +374,56 @@ input, select {
 .barra[data-id="pv"]  { --cor: #d93a3a; }
 .barra[data-id="pe"]  { --cor: #e0b12b; }
 .barra[data-id="san"] { --cor: #3a7bd9; }
+
+.grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+}
+
+img { max-width: 100%; }
+
+@media (max-width: 900px) {
+  body { padding: 16px; }
+  .corpo { grid-template-columns: 1fr; }
+  .seta { display: none; }
+  .abas { flex-wrap: wrap; }
+  .aba { flex: 1 1 45%; font-size: .85rem; }
+}
+
+@media (max-width: 600px) {
+  body { padding: 10px; font-size: 1rem; }
+  section { padding: 14px; }
+  h1 { font-size: 1.3rem; }
+
+  input, select { font-size: 16px; }
+
+  .aba { flex: 1 1 100%; height: 46px; }
+  .aba.ativa { height: 52px; }
+
+  .pericia.cabecalho { display: none; }
+  .pericia {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .pericia > :first-child { grid-column: 1 / -1; }
+  .pericia .teste { text-align: left; }
+
+  .attr {
+    grid-template-columns: 1fr auto auto auto;
+    padding: 10px;
+    gap: 8px;
+  }
+  .attr button { width: 38px; height: 38px; }
+
+  .status {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .barra { min-width: 0; }
+  .barra-caixa { height: 90px; }
+  .barra-valor { font-size: 1.05rem; }
+  .barra-valor input { width: 34px; }
+  .barra-botoes button { width: 36px; height: 36px; }
+
+  .tema { flex-wrap: wrap; gap: 10px; }
+  .tema .cor { width: 40px; height: 40px; }
+}
