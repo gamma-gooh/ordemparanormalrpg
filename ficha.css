@@ -192,7 +192,6 @@ input:focus, select:focus, textarea:focus {
   font-size: inherit;
   font-weight: inherit;
   text-align: center;
-  -moz-appearance: textfield;
 }
 
 .barra-valor input::-webkit-outer-spin-button,
