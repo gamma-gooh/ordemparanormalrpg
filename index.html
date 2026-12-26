@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ficha - Ordem Paranormal</title>
+  <link rel="stylesheet" href="ficha.css">
+</head>
+<body>
+  <div class="ficha">
+    <h1>ORDEM PARANORMAL</h1>
+
+    <div class="tema">
+        
+        <button class="cor" data-cor="#e1b12c" title="Conhecimento">
+            <img src="img/conhecimento.png" alt="Conhecimento">
+        </button>
+        <button class="cor" data-cor="#8e44ad" title="Energia">
+            <img src="img/energia.png" alt="Energia">
+        </button>
+        <button class="cor" data-cor="#c0392b" title="Sangue">
+            <img src="img/sangue.png" alt="Sangue">
+        </button>
+        <button class="cor" data-cor="#6c8ebf" title="Morte">
+            <img src="img/morte.png" alt="Morte">
+        </button>
+        <button class="cor" data-cor="#d0d3d8" title="Medo">
+            <img src="img/medo.png" alt="Medo">
+        </button>
+    </div>
+
+    <section>
+      <h2>Identidade</h2>
+      <div class="grid">
+        <label>Nome <input id="nome"></label>
+        <label>Jogador <input id="jogador" value=" "></label>
+        <label>Idade <input id="idade" type="number" min="0"></label>
+        <label>Origem <input id="origem"></label>
+      </div>
+    </section>
+
+    <section>
+  <h2>Status</h2>
+  <div class="status">
+    <div class="barra" data-id="pv" data-cor="#d93a3a">
+      <span class="barra-nome">Pontos de Vida</span>
+      <div class="barra-caixa">
+        <div class="barra-fill"></div>
+        <div class="barra-valor">
+          <input type="number" class="atual" value="0" min="0">
+          <span>/</span>
+          <span class="max" id="pv"></span>
+        </div>
+      </div>
+      <div class="barra-botoes">
+        <button class="menos">−</button>
+        <button class="mais">+</button>
+      </div>
+    </div>
+
+    <div class="barra" data-id="pe" data-cor="#e0b12b">
+      <span class="barra-nome">Pontos de Esforço</span>
+      <div class="barra-caixa">
+        <div class="barra-fill"></div>
+        <div class="barra-valor">
+          <input type="number" class="atual" value="0" min="0">
+          <span>/</span>
+          <span class="max" id="pe"></span>
+        </div>
+      </div>
+      <div class="barra-botoes">
+        <button class="menos">−</button>
+        <button class="mais">+</button>
+      </div>
+    </div>
+
+    <div class="barra" data-id="san" data-cor="#3a7bd9">
+      <span class="barra-nome">Sanidade</span>
+      <div class="barra-caixa">
+        <div class="barra-fill"></div>
+        <div class="barra-valor">
+          <input type="number" class="atual" value="0" min="0">
+          <span>/</span>
+          <span class="max" id="san"></span>
+        </div>
+      </div>
+      <div class="barra-botoes">
+        <button class="menos">−</button>
+        <button class="mais">+</button>
+      </div>
+    </div>
+</section>
+
+    <section>
+        <h2>Classe e NEX</h2>
+            <div class="grid">
+                <label>Classe
+                <select id="classe">
+                    <option value="combatente">Combatente</option>
+                    <option value="especialista">Especialista</option>
+                    <option value="ocultista">Ocultista</option>
+                </select>
+                </label>
+
+                <div class="campo-nex">
+                <span>NEX (%)</span>
+                <div class="nex-ctrl">
+                    <button id="nex-menos" type="button">−</button>
+                    <input id="nex" value="5" readonly>
+                    <button id="nex-mais" type="button">+</button>
+                </div>
+                </div>
+            </div>
+    </section>
+
+    <nav class="abas" id="abas">
+  <button class="seta" id="prev" aria-label="Anterior">‹</button>
+  <button class="aba ativa" data-i="0">Atributos e Perícias</button>
+  <button class="aba" data-i="1">Habilidades</button>
+  <button class="aba" data-i="2">Rituais</button>
+  <button class="aba" data-i="3">Inventário</button>
+  <button class="seta" id="next" aria-label="Próxima">›</button>
+</nav>
+
+<div class="carrossel" id="carrossel">
+  <div class="slides" id="slides">
+
+    <div class="slide">
+      <div class="corpo">
+        <section class="col-attr">
+          <h2>Atributos</h2>
+          <div class="attrs" id="attrs"></div>
+          <div class="pontos">Pontos restantes: <b id="pontos">4</b></div>
+        </section>
+
+        <section class="col-pericias">
+          <h2>Perícias</h2>
+          <div class="pericia cabecalho">
+            <span>Perícia</span><span>Grau</span><span>Outros</span><span>Teste</span>
+          </div>
+          <div id="pericias"></div>
+        </section>
+      </div>
+    </div>
+
+    <div class="slide">
+      <section>
+        <h2>Habilidades</h2>
+        <p class="vazio">Em breve.</p>
+      </section>
+    </div>
+
+    <div class="slide">
+      <section>
+        <h2>Rituais</h2>
+        <p class="vazio">Em breve.</p>
+      </section>
+    </div>
+
+    <div class="slide">
+      <section>
+        <h2>Inventário</h2>
+        <p class="vazio">Em breve.</p>
+      </section>
+    </div>
+
+  </div>
+</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
